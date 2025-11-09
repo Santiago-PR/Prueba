@@ -20,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Paginator::useBootstrapFive();
+        // Usar el tema Tailwind para la paginación
+        Paginator::useTailwind();
     }
 }

@@ -10,7 +10,7 @@ class PostController extends Controller
 {
     public function index()
     {
-        $categorias = Categorias::orderBy('id', 'desc')->paginate(10);/* solo muestra los primeros 15 registros */
+        $categorias = Categorias::orderBy('id', 'desc')->paginate(10);/* solo muestra los primeros 10 registros */
 
         return view('posts.index', compact('categorias'));
     }
@@ -48,6 +48,10 @@ class PostController extends Controller
             $path = $request->file('image')->store('categorias', 'public');
             $categorias->image = $path;
         }
+
+        // Asignar fecha de publicación por defecto
+        $categorias->published_at = now();  
+
         $categorias->save();
 
         return redirect('/posts')->with('success', 'Categoría creada correctamente.');
